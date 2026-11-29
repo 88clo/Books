@@ -37014,6 +37014,7 @@ document.addEventListener("click",e=>{
   const o=e.target.closest("[data-bmopen]");if(o){e.preventDefault();const id=o.dataset.bmopen;openBook(id);const y=(BM[id]&&BM[id].y)||0;BM[id].at=Date.now();saveBM();if(y)requestAnimationFrame(()=>requestAnimationFrame(()=>{reader.scrollTop=y}));renderBM()}
 },true);
 (()=>{const bc=document.getElementById("bookcase");if(bc)new MutationObserver(tagBM).observe(bc,{childList:true,subtree:true})})();
+const _rrBM=refreshRead;refreshRead=function(id){_rrBM.apply(this,arguments);if(id&&readSet.has(id)&&BM[id]){delete BM[id];saveBM();renderBM();tagBM();const t=document.querySelector(`#spread [data-bm="${id}"]`);if(t)t.outerHTML=bmBtn(id)}};
 renderBM();tagBM();
 window.__ALL=ALL;document.getElementById("intro").textContent=`A library for the well-read: ${ALL.length} books in ${nCols} boxed collections on ${SHELVES.length} regional shelves. Open a box to take out its books, open a book for its summary, vocabulary and history, and see where it falls on the timelines below.`;
 if(!collapsed.has(SHELVES[0].id))openCol(SHELVES[0].cols[0].id,false);
